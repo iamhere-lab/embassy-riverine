@@ -869,14 +869,32 @@ var CONFIG = {
     '<p class="consent-note" style="font-size:11.5px;line-height:1.5;color:var(--ink-2);margin:0"><span>By submitting, you agree to be contacted about Embassy Riverine by call, SMS, WhatsApp or email.</span></p>'+
     '<p class="err" aria-live="polite"></p>'+
     '<button class="btn" type="submit">'+cta+'</button>'};
+  // One enquiry per visitor (per browser): once submitted, every form and popup shows a confirmation instead.
+  var DONE_KEY='er_enquired';
+  function getDone(){try{var v=JSON.parse(localStorage.getItem(DONE_KEY)||'null');return v&&v.t?v:null}catch(e){return null}}
+  function setDone(n,p){try{localStorage.setItem(DONE_KEY,JSON.stringify({n:n,p:p,t:Date.now()}))}catch(e){}}
+  function esc(x){return String(x||'').replace(/[<>&"]/g,'')}
+  function renderDone(f,d){f.classList.add('is-done');
+    f.innerHTML='<div class="done"><h4>'+(d.n?'Thank you, '+esc(d.n):'Thank you')+'</h4>'+
+      '<p style="font-size:14px;color:var(--ink-2)">We already have your enquiry'+(d.p?' for '+esc(d.p):'')+'. Our team will call you shortly with the Embassy Riverine price sheet and floor plans.</p>'+
+      '<div style="display:grid;gap:8px;margin-top:6px">'+
+      (CONFIG.phone?'<a class="btn" href="tel:'+CONFIG.phone+'" data-src="done_call">Call '+esc(CONFIG.phoneLabel||CONFIG.phone)+'</a>':'')+
+      (CONFIG.whatsapp?'<a class="btn btn-ghost" style="background:transparent;color:var(--olive-900);border:1px solid var(--olive-900)" target="_blank" rel="noopener" data-src="done_whatsapp" href="https://wa.me/'+CONFIG.whatsapp+'?text='+encodeURIComponent("Hi, I've already enquired about Embassy Riverine. Please share the price sheet, floor plans and site-visit details.")+'">Chat on WhatsApp</a>':'')+
+      '</div></div>';
+    $$('a[data-src]',f).forEach(function(a){a.addEventListener('click',function(){track(a.dataset.src.indexOf('whatsapp')>-1?'click_whatsapp':'click_call',{cta:a.dataset.src})})})}
+  function applyDone(){var d=getDone();if(!d)return false;$$('.js-lead').forEach(function(f){if(!f.classList.contains('is-done'))renderDone(f,d)});return true}
   $$('.js-lead').forEach(function(f){f.innerHTML=tpl('f-'+f.dataset.form,f.dataset.cta);
     f.elements.phone.addEventListener('input',function(e){e.target.value=e.target.value.replace(/\D/g,'').slice(0,f.elements.cc.value==='+91'?10:12)});
     f.elements.cc.addEventListener('change',function(){f.elements.phone.maxLength=f.elements.cc.value==='+91'?10:12});
     f.addEventListener('submit',function(e){e.preventDefault();submit(f)})});
+  applyDone();
+  window.addEventListener('storage',function(e){if(e.key===DONE_KEY)applyDone()});
   var started={};
   document.addEventListener('focusin',function(e){var f=e.target.closest&&e.target.closest('.js-lead');if(f&&!started[f.dataset.form]){started[f.dataset.form]=1;track('form_start',{form:f.dataset.form})}});
 
   function submit(f){
+    if(f.dataset.sending==='1')return;
+    if(applyDone()){track('lead_duplicate_blocked',{form:f.dataset.form});return}
     var el=f.elements,err=f.querySelector('.err'),name=el.fullname.value.trim(),cc=el.cc.value,phone=el.phone.value.trim(),email=el.email.value.trim();
     if(name.length<2){err.textContent='Enter your name.';el.fullname.focus();return}
     if(cc==='+91'?!/^[6-9]\d{9}$/.test(phone):!/^\d{6,12}$/.test(phone)){err.textContent=cc==='+91'?'Enter a valid 10-digit mobile number.':'Enter a valid phone number.';el.phone.focus();return}
@@ -884,12 +902,12 @@ var CONFIG = {
         err.textContent='';
     var data={project:'Embassy Riverine',name:name,phone:cc+phone,email:email,config:f.dataset.config||'',form:f.dataset.form,cta:currentCta||f.dataset.form,page:location.href.split('#')[0],ts:new Date().toISOString()};
     for(var k in utm)data[k]=utm[k];
-    var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+    f.dataset.sending='1';var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
     var finish=function(){track('lead_submit',{form:data.form,cta:data.cta,config:data.config});
+      setDone(name.split(' ')[0],cc+' '+phone);
       try{sessionStorage.setItem('er_lead','1');sessionStorage.setItem('er_name',name.split(' ')[0]);sessionStorage.setItem('er_phone',cc+' '+phone)}catch(e){}
       if(CONFIG.thankYouUrl){location.href=CONFIG.thankYouUrl;return}
-      f.innerHTML='<div class="done"><h4>Thank you, '+name.split(' ')[0].replace(/[<>&"]/g,'')+'</h4><p style="font-size:14px;color:var(--ink-2)">Our team will call you on '+cc+' '+phone+' with the Embassy Riverine price sheet and floor plans.</p></div>';
-      try{sessionStorage.setItem('er_lead','1')}catch(e){}};
+      applyDone()};
     if(!CONFIG.leadEndpoint){finish();return}
     // Don't hold the visitor on Pabbly's reply: keepalive lets the request finish after the page moves on.
     var done=false,go=function(){if(!done){done=true;finish()}};
@@ -899,12 +917,12 @@ var CONFIG = {
 
   function openModal(src,cfg,title){currentCta=src||'';lastFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';
     var f=modal.querySelector('.js-lead');if(f)f.dataset.config=cfg||'';
-    $('#m-title').textContent=title||'Get Price Sheet & Floor Plans';
+    $('#m-title').textContent=getDone()?'We have your enquiry':(title||'Get Price Sheet & Floor Plans');
     track('popup_open',{cta:currentCta});var i=modal.querySelector('input');if(i)setTimeout(function(){i.focus()},50)}
   function closeModal(){modal.hidden=true;document.body.style.overflow='';currentCta='';if(lastFocus)lastFocus.focus()}
   $$('.js-open').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openModal(b.dataset.src,b.dataset.config,b.dataset.title)})});
   modal.addEventListener('click',function(e){if(e.target===modal||e.target.hasAttribute('data-close'))closeModal()});
-  if(CONFIG.popupDelayMs>0){setTimeout(function(){var seen=null;try{seen=sessionStorage.getItem('er_pop')||sessionStorage.getItem('er_lead')}catch(e){}if(!seen&&modal.hidden&&lb.hidden){openModal('auto_popup');try{sessionStorage.setItem('er_pop','1')}catch(e){}}},CONFIG.popupDelayMs)}
+  if(CONFIG.popupDelayMs>0){setTimeout(function(){var seen=null;try{seen=sessionStorage.getItem('er_pop')||sessionStorage.getItem('er_lead')}catch(e){}if(!seen&&!getDone()&&modal.hidden&&lb.hidden){openModal('auto_popup');try{sessionStorage.setItem('er_pop','1')}catch(e){}}},CONFIG.popupDelayMs)}
 
   var lbImg=$('#lb-img'),set=[],idx=0;
   function show(i){idx=(i+set.length)%set.length;lbImg.src=set[idx].src;lbImg.alt=set[idx].cap}

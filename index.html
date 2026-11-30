@@ -60,6 +60,8 @@ section{padding-block:clamp(56px,7vw,84px);scroll-margin-top:76px}
 .top .brand{display:flex;align-items:center;gap:16px;text-decoration:none}
 .top .brand img{height:54px!important;width:auto}
 .top .brand .vsep{width:1px;height:44px;background:#c9c8bf}
+.top .brand .brand-tag{font-size:11.5px;font-weight:500;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+@media (max-width:480px){.top .brand .brand-tag{font-size:9px;letter-spacing:.08em}}
 .pill-call{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--olive-900);border-radius:999px;padding:9px 18px;font-size:14px;text-decoration:none;background:var(--white);cursor:pointer;font-family:inherit;color:var(--ink)}
 .pill-call .flag{width:20px;height:14px;border-radius:2px;background:linear-gradient(#ff9933 0 33%,#fff 33% 66%,#138808 66%);box-shadow:0 0 0 1px var(--line)}
 @media(max-width:420px){.pill-call{padding:8px 12px;font-size:12.5px}.top .brand img{height:44px!important}.top .brand{gap:12px}.top .brand .vsep{height:36px}}
@@ -598,7 +600,7 @@ body{font-weight:400;font-size:16px}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Embassy Riverine home"><img class="eg" src="img/logo-embassy-group.png" alt="Embassy Group" width="249" height="257"><span class="vsep" aria-hidden="true"></span><img class="partner" src="img/logo-partner.png" alt="Partner in Excellence, an Embassy initiative" width="300" height="300"></a>
+    <a class="brand" href="#top" aria-label="Embassy Group, Authorized Channel Partner. Back to top"><img class="eg" src="img/logo-embassy-group.png" alt="Embassy Group" width="249" height="257"><span class="vsep" aria-hidden="true"></span><span class="brand-tag">Authorized<br>Channel Partner</span></a>
     <nav class="hnav" id="hnav" aria-label="Sections"><a href="#intro">About</a><a href="#highlights">Highlights</a><a href="#pricing">Floor Plans</a><a href="#payment">Payment Plan</a><a href="#amenities">Amenities</a><a href="#gallery">Gallery</a><a href="#location">Location</a><button class="btn hnav-cta js-open" data-src="menu_enquire" data-title="Get Price Sheet &amp; Floor Plans">Enquire Now</button></nav>
     <div class="hright"><a class="pill-call js-call" href="#top" data-src="header_call"><span class="call-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="js-phone-label">Request a Call Back</span></a><button class="hburger" id="hburger" aria-label="Open menu" aria-expanded="false" aria-controls="hnav"><span></span><span></span><span></span></button></div>
   </div>

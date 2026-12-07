@@ -580,6 +580,15 @@ body{font-weight:400;font-size:16px}
 .about .brandlock .proj{font-family:var(--display);font-size:26px;text-transform:uppercase;letter-spacing:.04em;color:var(--olive-900)}
 footer .bn-mark{font-size:18px}
 @media(max-width:760px){.owner-bar{font-size:11px;padding:7px 12px}.bn-mark{font-size:16px}.bn-mark small{font-size:8px}.hs-name{font-size:32px;margin-top:16px}}
+
+.top .brand img.bn-logo{height:62px!important;width:auto}
+.ft-brand{display:flex;align-items:center;gap:16px}
+.ft-brand img{height:110px;width:auto}
+.ft-brand .vsep{width:1px;height:72px;background:#c9c8bf}
+.ft-brand .brand-tag{font-size:12px;font-weight:500;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+@media(min-width:641px){footer .wrap{grid-template-columns:auto 1fr!important}}
+#about .about{grid-template-columns:1fr!important}
+@media(max-width:420px){.top .brand img.bn-logo{height:52px!important}}
 </style>
 <!-- Microsoft Clarity -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkn6r1u25c");
@@ -613,7 +622,7 @@ footer .bn-mark{font-size:18px}
 <div class="owner-bar">This website is owned and operated by <b>Buildnest Realty Pvt Ltd</b>, an authorised channel partner (Agent RERA: PRM/KA/RERA/1251/446/AG/210729/002406). It is not the official website of Embassy Group.</div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Buildnest Realty, authorised channel partner. Back to top"><span class="bn-mark">BUILDNEST<small>REALTY</small></span><span class="vsep" aria-hidden="true"></span><span class="brand-tag">Authorised<br>Channel Partner</span></a>
+    <a class="brand" href="#top" aria-label="Buildnest Realty, Authorized Channel Partner. Back to top"><img class="bn-logo" src="img/logo-buildnest.png" alt="Buildnest Realty" width="250" height="363"><span class="vsep" aria-hidden="true"></span><span class="brand-tag">Authorized<br>Channel Partner</span></a>
     <nav class="hnav" id="hnav" aria-label="Sections"><a href="#intro">About</a><a href="#highlights">Highlights</a><a href="#pricing">Floor Plans</a><a href="#payment">Payment Plan</a><a href="#amenities">Amenities</a><a href="#gallery">Gallery</a><a href="#location">Location</a><button class="btn hnav-cta js-open" data-src="menu_enquire" data-title="Get Price Sheet &amp; Floor Plans">Enquire Now</button></nav>
     <div class="hright"><a class="pill-call js-call" href="#top" data-src="header_call"><span class="call-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="js-phone-label">Request a Call Back</span></a><button class="hburger" id="hburger" aria-label="Open menu" aria-expanded="false" aria-controls="hnav"><span></span><span></span><span></span></button></div>
   </div>
@@ -788,10 +797,6 @@ footer .bn-mark{font-size:18px}
   <!-- ABOUT -->
   <section id="about">
     <div class="wrap about">
-      <div class="brandlock">
-        <p class="proj">Embassy Origins</p>
-        <p><b>Embassy Origins</b> · 85.5* acres<br><b>Phase 1</b> · Riverine villa homes &amp; eco apartments</p>
-      </div>
       <div class="copy">
         <p>Embassy Origins is a unified, planning-led and nature-first development. Spread across 85.5* acres, the entire landscape is planned as a single continuous environment, with native tree cover and ecological buffers that create better air quality and lower temperatures.</p>
         <p>Within it, Embassy Riverine's villa homes are set along riparian landscape corridors, planned for lower density, stronger privacy and a more expansive indoor-outdoor way of living. The master plan is composed in accordance with the golden ratio, from north to south. Embassy Riverine is developed by Embassy Group, the developer of Embassy Springs, Embassy Boulevard, Embassy Eden and Embassy Lake Terraces.</p>
@@ -803,7 +808,7 @@ footer .bn-mark{font-size:18px}
 
 <footer>
   <div class="wrap">
-    <span class="bn-mark">BUILDNEST<small>REALTY</small></span>
+    <div class="ft-brand"><img class="bn-logo" src="img/logo-buildnest.png" alt="Buildnest Realty" width="250" height="363"><span class="vsep" aria-hidden="true"></span><span class="brand-tag">Authorized<br>Channel Partner</span></div>
     <div class="stack">
       <p><b>Disclaimer :</b> This is not the official website of the developer &amp; property; it belongs to an authorised channel partner, <b>Buildnest Realty Pvt Ltd</b> (Agent RERA: PRM/KA/RERA/1251/446/AG/210729/002406)<span id="agent-rera"></span>, for information purposes only. "Embassy Riverine" (PRM/KA/RERA/1251/309/PR/090926/008924) is located within Embassy Origins. All rights for logos &amp; images are reserved to the developer. Plans, layouts, specifications, amenities, images, figures and particulars are indicative only and subject to change without prior notice; this does not constitute any contract. Images are artistic impressions. "Villa Home" is a marketing expression and does not denote the legal nature of the constructed unit. Information you submit is used only to respond to your enquiry about Embassy Riverine.</p>
       <p><b>Digital Marketing Partner:</b> IamHere Software Labs Pvt. Ltd. · <a href="privacy.html">Privacy Policy</a></p>
